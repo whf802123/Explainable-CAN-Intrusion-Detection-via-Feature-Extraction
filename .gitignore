@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.idea/
+.vscode/
+.DS_Store
+/data/*
+!/data/README.md
+/results/
+*.pth
+*.pt
+*.keras
+*.h5
