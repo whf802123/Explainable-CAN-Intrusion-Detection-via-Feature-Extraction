@@ -54,7 +54,6 @@ df['hamming_weight'] = bytes_df.apply(
 )
 
 # Arbitration_ID global statistics
-# df['id_total_count'] = df['Arbitration_ID'].map(df['Arbitration_ID'].value_counts())
 id_group = df.groupby('Arbitration_ID')['delta_time']
 df['id_mean_period'] = id_group.transform('mean')
 df['id_std_period']  = id_group.transform('std')
@@ -62,8 +61,6 @@ df['id_std_period']  = id_group.transform('std')
 # Sliding window Δt statistics
 df['rolling_dt_mean'] = df['delta_time'].rolling(win_size_dt, min_periods=1).mean()
 df['rolling_dt_std']  = df['delta_time'].rolling(win_size_dt, min_periods=1).std()
-# df['rolling_dt_skew'] = df['delta_time'].rolling(win_size_dt, min_periods=1).skew()
-# df['rolling_dt_kurt'] = df['delta_time'].rolling(win_size_dt, min_periods=1).kurt()
 
 # Sliding window Arbitration_ID entropy
 df['id_code'] = pd.Categorical(df['Arbitration_ID']).codes
@@ -87,7 +84,6 @@ payload_stats.columns = [f'{col[0]}_{col[1]}' for col in payload_stats.columns]
 df = df.join(payload_stats, on='Arbitration_ID')
 
 # Cumulative occurrence count
-# df['id_cumcount'] = df.groupby('Arbitration_ID').cumcount()
 
 # Drop auxiliary columns
 df.drop(columns=['id_code'], inplace=True)

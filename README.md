@@ -41,6 +41,17 @@ Each script is a standalone experiment. See the [input map](data/README.md#class
 
 ## Interpreting results
 
-Scripts print model-specific metrics and may display plots. Check each script for its split, preprocessing, and averaging conventions before comparing scores. Only active code runs; some files retain earlier alternatives in triple-quoted blocks.
+Scripts print model-specific metrics and may display plots. Check each script for its split, preprocessing, and averaging conventions before comparing scores. The original entry points still run one experiment each.
+
+## Alternative experiments
+
+The 23 variants formerly embedded in triple-quoted strings are now standalone scripts: [CAN-MIRGU (12)](experiments/can_mirgu/alternatives/) and [Car-Hacking (11)](experiments/car_hacking/alternatives/). They are alternative configurations, not 23 additional models. The CAN-MIRGU contrastive script and the binary-only RNN variant are in the first folder. See the [alternative input map](data/README.md#alternative-inputs).
+
+For example, compare the enhanced KNN entry point above with the raw-frame version below. Prepare the payload in the format each script expects. Settings may also differ between variants, so this is not a controlled feature-only ablation.
+
+```bash
+python experiments/can_mirgu/alternatives/KNN-CAN-MIRGU.py
+python experiments/car_hacking/alternatives/KNN-Car-Hacking.py
+```
 
 The feature scripts compute some per-ID statistics over the supplied file before downstream splitting. For a strictly held-out evaluation, fit aggregate features on training data only and keep evaluation data separate. The dependency list describes imports, not a frozen reproduction environment.

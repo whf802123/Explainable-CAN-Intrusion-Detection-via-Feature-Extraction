@@ -57,8 +57,6 @@ df['id_std_period']  = id_group.transform('std')
 # Sliding window Δt 
 df['rolling_dt_mean'] = df['delta_time'].rolling(win_size_dt, min_periods=1).mean()
 df['rolling_dt_std']  = df['delta_time'].rolling(win_size_dt, min_periods=1).std()
-# df['rolling_dt_skew'] = df['delta_time'].rolling(win_size_dt, min_periods=1).skew()
-# df['rolling_dt_kurt'] = df['delta_time'].rolling(win_size_dt, min_periods=1).kurt()
 
 # Arbitration_ID entropy 
 df['id_code'] = pd.Categorical(df['Arbitration_ID']).codes
@@ -79,7 +77,6 @@ payload_stats = bytes_df.join(df['Arbitration_ID']).groupby('Arbitration_ID').ag
 payload_stats.columns = [f'{col[0]}_{col[1]}' for col in payload_stats.columns]
 df = df.join(payload_stats, on='Arbitration_ID')
 
-# df['id_cumcount'] = df.groupby('Arbitration_ID').cumcount()
 
 df.drop(columns=['id_code'], inplace=True)
 

@@ -12,7 +12,7 @@ Keep frames in their original sequence. The extractors use numeric `Timestamp`, 
 
 ## Classifier inputs
 
-These are the files used by the active code, not by the historical alternatives.
+These files are used by the default entry points. Alternative scripts are listed separately below.
 
 | Dataset | File under data/ | Consumers |
 | --- | --- | --- |
@@ -26,3 +26,15 @@ These are the files used by the active code, not by the historical alternatives.
 - CAN-MIRGU CNN-LSTM, MLP, RF and SVM also read `Interface` and `Flag`. KNN needs `id_total_count`; the CAN-MIRGU extractor adds it when absent.
 - Some raw classifiers split payloads on whitespace (for example, `01 AF 00 00 00 00 00 00`). Check the expected representation before running those models. A contiguous hex string is not equivalent to eight whitespace-separated bytes.
 - The last two Car-Hacking files are separate inputs from the original experiments, not outputs of the standard extractor. Do not assume equivalent rows or labels based on file names alone.
+
+## Alternative inputs
+
+| Dataset | File under data/ | Scripts in `alternatives/` |
+| --- | --- | --- |
+| CAN-MIRGU | CAN-MIRGU.csv | CNN-LSTM, contrastive learning, KNN, MLP, RF, RNN (binary only), SVM, TabNet |
+| CAN-MIRGU | enhanced_CAN-MIRGU.csv | CNN, LR, LSTM, XGBoost |
+| Car-Hacking | Car-Hacking.csv | KNN, SVM |
+| Car-Hacking | Fin_host_session_submit_S.csv | MLP, TabNet, XGBoost |
+| Car-Hacking | enhanced_can_dataset.csv | CNN, CNN-LSTM, LR, LSTM, NB, RF |
+
+For the raw KNN variants use space-separated hex bytes, not the contiguous hex strings expected by the feature extractors. Keep the original files and prepare separate input copies as needed.
